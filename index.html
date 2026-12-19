@@ -1,136 +1,47 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Himanshu Kriplani | ML Infra Engineer</title>
-    <meta name="description" content="Portfolio of Himanshu Kriplani, Software Engineer working in Machine Learning Infrastructure, with a Master's from USC.">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Himanshu Kriplani</title>
+    <meta name="description" content="Himanshu Kriplani is a Member of Technical Staff at Hark, building backend systems for AI agent platforms.">
+    <meta name="color-scheme" content="light dark">
+    <meta property="og:title" content="Himanshu Kriplani">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://himanshk96.github.io/">
+    <link rel="icon" href="/assets/images/favicon/favicon-32x32.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+    <link rel="stylesheet" href="/style.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+    <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }</script>
+    <script type="module" src="/bg.js"></script>
 </head>
-<body>
-    <div id="canvas-container"></div>
-    
-    <div class="overlay">
-        <nav class="glass-nav">
-            <div class="logo">H.K.</div>
-            <div class="links">
-                <a href="#about">About</a>
-                <a href="#experience">Experience</a>
-                <a href="#education">Education</a>
-                <a href="#writing">Writing</a>
-                <a href="#research">Research</a>
-            </div>
+<body data-form="torus">
+<canvas id="math-canvas" aria-hidden="true"></canvas>
+<div id="math-card" role="tooltip" hidden></div>
+<p id="math-hint" aria-hidden="true"></p>
+<div class="page">
+    <header class="site-header">
+        <h1 class="site-name">Himanshu Kriplani</h1>
+        <nav class="tabs" aria-label="Main">
+            <a href="/" aria-current="page">about</a>
+            <a href="/experience/">experience</a>
+            <a href="/writing/">writing</a>
+            <a href="/research/">research</a>
         </nav>
-
-        <main class="content">
-            <section id="hero" class="glass-panel">
-                <img src="assets/images/profile.jpg" alt="Himanshu Kriplani" class="profile-photo" />
-                <h2 class="mono-subtitle">ƒ(x) = M.S. CS @ USC + ML Infra</h2>
-                <h1 class="title">Himanshu Kriplani</h1>
-                <p class="subtitle">Software Engineer @ Google</p>
-                <div class="social-links">
-                    <a href="https://www.linkedin.com/in/himanshu-kriplani/" target="_blank" class="btn">LinkedIn</a>
-                    <a href="https://github.com/himanshk96" target="_blank" class="btn">GitHub</a>
-                    <a href="https://scholar.google.com/" target="_blank" class="btn">Google Scholar</a>
-                </div>
-            </section>
-
-            <section id="about" class="glass-panel fade-in">
-                <h2><span class="math-symbol">∑</span> About Me</h2>
-                <p>
-                    I am a Software Engineer currently working at <strong>Google</strong> in Mountain View, CA ("Your Friendly Neighborhood Clauder"). With a rich background spanning Machine Learning Infrastructure and Backend Engineering at companies like Uber and TikTok, my focus lies at the intersection of complex scalable backend systems and intelligent algorithms.
-                </p>
-            </section>
-
-            <section id="experience" class="glass-panel fade-in">
-                <h2><span class="math-symbol">∫</span> Experience</h2>
-                <div class="timeline">
-                    <div class="timeline-item">
-                        <div class="timeline-dot"></div>
-                        <div class="timeline-content">
-                            <h3>Google</h3>
-                            <h4>Software Engineer</h4>
-                            <p>Currently engineering highly scalable backend and intelligent systems in Mountain View, CA.</p>
-                        </div>
-                    </div>
-                    <div class="timeline-item">
-                        <div class="timeline-dot"></div>
-                        <div class="timeline-content">
-                            <h3>Uber</h3>
-                            <h4>Software Engineer, ML Infra</h4>
-                            <p>Built Michelangelo and robust ML platform infrastructures.</p>
-                        </div>
-                    </div>
-                    <div class="timeline-item">
-                        <div class="timeline-dot"></div>
-                        <div class="timeline-content">
-                            <h3>TikTok</h3>
-                            <h4>Backend Engineer</h4>
-                            <p>Powered core scalable integrations for live e-commerce features.</p>
-                        </div>
-                    </div>
-                    <div class="timeline-item">
-                        <div class="timeline-dot"></div>
-                        <div class="timeline-content">
-                            <h3>Previous</h3>
-                            <h4>Scry Analytics & NortonLifeLock (Internship)</h4>
-                            <p>Early foundations in software engineering and data analytics.</p>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <section id="education" class="glass-panel fade-in">
-                <h2><span class="math-symbol">∇</span> Education</h2>
-                <div class="card-grid">
-                    <div class="card">
-                        <h3>University of Southern California (USC)</h3>
-                        <p class="degree">Master of Science in Computer Science</p>
-                        <p class="detail">Advanced coursework in scalable systems, AI, and distributed networks.</p>
-                    </div>
-                    <div class="card">
-                        <h3>Ganpat University</h3>
-                        <p class="degree">Bachelor of Science in Computer Science</p>
-                        <p class="detail">Foundational studies in algorithms, data structures, and computer architecture.</p>
-                    </div>
-                </div>
-            </section>
-
-            <section id="writing" class="glass-panel fade-in">
-                <h2><span class="math-symbol">Δ</span> Medium Blogs</h2>
-                <div class="card-grid">
-                    <div class="card">
-                        <h3><a href="https://medium.com/@himanshukriplani" target="_blank" style="color: inherit; text-decoration: none;">Understanding language modelling (NLP) and Using ULMFiT</a></h3>
-                        <p class="degree">Machine Learning, NLP</p>
-                    </div>
-                    <div class="card">
-                        <h3><a href="https://medium.com/@himanshukriplani" target="_blank" style="color: inherit; text-decoration: none;">Alternating Least Square for Implicit Dataset</a></h3>
-                        <p class="degree">Data Science, Recommender Systems</p>
-                    </div>
-                    <div class="card">
-                        <h3><a href="https://medium.com/@himanshukriplani" target="_blank" style="color: inherit; text-decoration: none;">In the world of Democracy and Dictatorship, How Blockchains work?</a></h3>
-                        <p class="degree">Blockchain, Web3</p>
-                    </div>
-                </div>
-            </section>
-
-            <section id="research" class="glass-panel fade-in">
-                <h2><span class="math-symbol">∏</span> Research & Publications</h2>
-                <div class="card">
-                    <h3>Prediction of chronic kidney diseases</h3>
-                    <p class="degree">using deep artificial neural network technique</p>
-                    <p class="detail">Leveraging deep learning architectures to improve predictive accuracy for complex medical datasets.</p>
-                </div>
-            </section>
-            
-            <footer>
-                <p>Equation of the Universe = Keep Learning. Designed with 🤍 and Mathematics.</p>
-            </footer>
-        </main>
-    </div>
-
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    <script src="app.js"></script>
+    </header>
+    <main>
+<img class="photo" src="/assets/images/profile.jpg" alt="Himanshu Kriplani" width="96" height="96">
+<p>I am a Member of Technical Staff at <a href="https://hark.com/">Hark</a>, where I build the backend behind our agent platform. I build high-throughput systems for AI products and platforms.</p>
+<p>Previously, I worked on <a href="https://www.uber.com/blog/michelangelo-machine-learning-platform/">Michelangelo</a>, Uber's ML platform, and before that on backend systems for TikTok LIVE shopping and on AdMob and Google Fi at Google.</p>
+<p>I also contribute to open source, most recently to the <a href="https://github.com/marin-community/marin">Marin</a> data pipeline. I hold an MS in Computer Science from the University of Southern California.</p>
+<p class="links">
+    <a href="https://github.com/himanshk96">github</a>
+    <a href="https://www.linkedin.com/in/himanshu-kriplani/">linkedin</a>
+    <a href="https://medium.com/@himanshukriplani">medium</a>
+    <a href="https://scholar.google.com/citations?user=rMiVy0sAAAAJ&amp;hl=en">scholar</a>
+</p>
+    </main>
+</div>
 </body>
 </html>
