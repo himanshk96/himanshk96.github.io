@@ -1,6 +1,7 @@
 // A mathematical object per page, drawn as a line of light and colored by a luxury
 // metal ramp. Hovering the curve opens a card with the equations that generate it
-// and the live values at the point under the cursor.
+// and the live values at the point under the cursor. Until someone finds that out, a
+// caption tethered to a bead riding the curve teases them into trying (see HINTS).
 import * as THREE from 'three';
 
 const TAU = Math.PI * 2;
@@ -179,8 +180,15 @@ const FORMS = {
     },
 };
 
+// What each object says to get hovered. `pace` is how many curve samples its bead covers per second.
+const HINTS = {
+    torus: { line: 'I’m knot as complicated as I look.', pace: 200 },
+    lorenz: { line: 'One tiny hover. Wildly different outcome.', pace: 60 },
+    aizawa: { line: 'I’ve been going in circles waiting for you.', pace: 60 },
+    thomas: { line: 'Come closer. I’ll confess my sines.', pace: 40 },
+};
 
-function init(form) {
+function init(form, hint) {
     const canvas = document.getElementById('math-canvas');
     const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
     renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
@@ -275,18 +283,29 @@ function init(form) {
     document.addEventListener('pointerleave', () => { mouse.active = false; });
 
     const v = new THREE.Vector3();
+    let nearest = Infinity; // pixels from the cursor to the curve, for the hint
     function pick() {
+        nearest = Infinity;
         if (!mouse.active) return -1;
         group.updateMatrixWorld();
         const w = innerWidth, h = innerHeight;
-        let best = -1, bestD = 14 * 14;
+        let best = -1, bestD = Infinity;
         for (let i = 0; i < n; i += 2) {
             v.fromArray(positions, i * 3).applyMatrix4(group.matrixWorld).project(camera);
             const dx = (v.x * 0.5 + 0.5) * w - mouse.x, dy = (-v.y * 0.5 + 0.5) * h - mouse.y;
             const d = dx * dx + dy * dy;
             if (d < bestD) { bestD = d; best = i; }
         }
-        return best;
+        nearest = Math.sqrt(bestD);
+        return nearest < 14 ? best : -1;
+    }
+
+    const teaser = buildTeaser(form, hint);
+    function tease(now) {
+        const i = reduceMotion ? Math.floor(n / 3) : Math.floor(((now - start) / 1000) * hint.pace) % n;
+        group.updateMatrixWorld();
+        v.fromArray(positions, i * 3).applyMatrix4(group.matrixWorld).project(camera);
+        teaser.update((v.x * 0.5 + 0.5) * innerWidth, (-v.y * 0.5 + 0.5) * innerHeight, nearest);
     }
 
     function frame(now) {
@@ -297,7 +316,7 @@ function init(form) {
         const idx = k === 1 ? pick() : -1;
         if (idx !== hoverIdx) {
             hoverIdx = idx;
-            if (idx >= 0) showCard(card, form, idx, sNorm[idx]); else card.hidden = true;
+            if (idx >= 0) { showCard(card, form, idx, sNorm[idx]); teaser.found(); } else card.hidden = true;
         }
         if (idx >= 0) {
             marker.position.fromArray(positions, idx * 3).applyMatrix4(group.matrixWorld);
@@ -310,13 +329,50 @@ function init(form) {
             document.body.style.cursor = '';
             if (!reduceMotion) group.rotation.y += 0.0012;
         }
+        if (k === 1 && wide && !teaser.done) tease(now);
         renderer.render(scene, camera);
         requestAnimationFrame(frame);
     }
     requestAnimationFrame(frame);
+}
 
-    const hint = document.getElementById('math-hint');
-    if (hint) hint.textContent = `${form.name}. Hover the curve to see how it is drawn.`;
+// The caption, and the thread that ties it to the bead. It plays hot and cold as the
+// cursor closes in, and settles into a plain name once the curve has been hovered.
+function buildTeaser(form, hint) {
+    const el = document.getElementById('math-hint');
+    el.innerHTML = '<span class="mh-line"></span><span class="mh-how"></span>';
+    const [line, how] = el.children;
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.id = 'math-tether';
+    svg.setAttribute('aria-hidden', 'true');
+    svg.innerHTML = '<path/><circle r="5"/>';
+    el.before(svg);
+    const [path, bead] = svg.children;
+
+    const say = (a, b) => { if (line.textContent !== a) { line.textContent = a; how.textContent = b; } };
+    const teaser = {
+        done: false,
+        update(x, y, distance) {
+            if (distance < 45) say('Hot. Don’t stop now.', 'touch the line');
+            else if (distance < 130) say('Warmer…', 'keep going');
+            else say(hint.line, 'hover the curve for my equations');
+            const box = el.getBoundingClientRect();
+            const x0 = box.left + box.width / 2, y0 = box.top - 8;
+            path.setAttribute('d', `M${x0} ${y0} Q${x0} ${(y0 + y) / 2} ${x} ${y}`);
+            bead.setAttribute('cx', x);
+            bead.setAttribute('cy', y);
+            el.classList.add('on');
+            svg.classList.add('on');
+        },
+        found() {
+            if (teaser.done) return;
+            teaser.done = true;
+            svg.classList.remove('on');
+            say(form.name, 'You found it. Trace the curve and watch the numbers.');
+            el.classList.add('on');
+        },
+    };
+    return teaser;
 }
 
 const tex = (s, display = false) => katex.renderToString(s, { displayMode: display, throwOnError: false });
@@ -354,4 +410,4 @@ function placeCard(card, x, y) {
 }
 
 const formKey = document.body.dataset.form;
-if (FORMS[formKey]) init(FORMS[formKey]());
+if (FORMS[formKey]) init(FORMS[formKey](), HINTS[formKey]);
