@@ -67,18 +67,43 @@ section { margin-top: 4.5rem; }
 /* Narrow screens: the object sits behind the text, quietly. */
 #math-canvas.behind { opacity: 0.16; }
 
+/* The caption sits under the object, in the margin between the text column and the window edge. */
 #math-hint {
     position: fixed;
-    right: 1.5rem;
-    bottom: 1.25rem;
+    left: calc(50vw + 19.5rem);
+    right: 1rem;
+    bottom: 2.25rem;
     z-index: 1;
     margin: 0;
     color: var(--muted);
     font-size: 0.8125rem;
+    line-height: 1.45;
+    text-align: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.6s ease;
 }
 
+.mh-line { display: block; color: var(--fg); font: italic 400 1.125rem/1.4 KaTeX_Main, Georgia, serif; }
+.mh-how { display: block; margin-top: 0.15rem; }
+
+#math-tether {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 1;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.6s ease;
+}
+
+#math-tether path { fill: none; stroke: #b8924f; stroke-width: 1; stroke-dasharray: 2 5; stroke-linecap: round; }
+#math-tether circle { fill: light-dark(#b8924f, #f3e5c0); stroke: var(--bg); stroke-width: 1.5; }
+#math-hint.on, #math-tether.on { opacity: 1; }
+
 @media (max-width: 1099px), (hover: none) {
-    #math-hint { display: none; }
+    #math-hint, #math-tether { display: none; }
 }
 
 #math-card {
@@ -164,7 +189,7 @@ section { margin-top: 4.5rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    #math-canvas { transition: none; }
+    #math-canvas, #math-hint, #math-tether { transition: none; }
 }
 
 .meta a + a { margin-left: 0.9rem; }
