@@ -114,7 +114,7 @@
 
     if (answer === 'yes') track(opened);
     else if (opened && answer !== 'never') countLink();
-    if (answer === 'no' || answer === 'never') { try { forget(); } catch { /* storage blocked */ } } // PostHog can save once more as the page closes
+    if (answer !== 'yes') { try { forget(); } catch { /* storage blocked */ } } // PostHog can save once more as the page closes
     document.addEventListener('DOMContentLoaded', () => {
         if (answer) return showLink();
         ask();
