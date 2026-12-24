@@ -68,24 +68,19 @@ section { margin-top: 4.5rem; }
 /* Narrow screens: the object sits behind the text, quietly. */
 #math-canvas.behind { opacity: 0.16; }
 
-/* The caption sits under the object, in the margin between the text column and the window edge. */
+/* The caption sits beside the photo on the about page, and beside the tabs on the others. */
 #math-hint {
-    position: fixed;
-    left: calc(50vw + 19.5rem);
-    right: 1rem;
-    bottom: 2.25rem;
-    z-index: 1;
     margin: 0;
     color: var(--muted);
     font-size: 0.8125rem;
     line-height: 1.45;
-    text-align: center;
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.6s ease;
 }
 
-.portrait #math-hint { position: static; text-align: left; }
+.site-header { position: relative; }
+.site-header #math-hint { position: absolute; left: 21rem; bottom: 0; white-space: nowrap; }
 
 .mh-line { display: block; color: var(--fg); font: italic 400 1.125rem/1.4 KaTeX_Main, Georgia, serif; }
 .mh-how { display: block; margin-top: 0.15rem; }
