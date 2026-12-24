@@ -355,7 +355,7 @@ function buildTeaser(form, hint) {
         update(x, y, distance) {
             if (distance < 45) say('Hot. Don’t stop now.', 'touch the line');
             else if (distance < 130) say('Warmer…', 'keep going');
-            else say(hint.line, 'hover the curve for the equations');
+            else say(hint.line, 'hover the curve for my equations');
             const box = el.getBoundingClientRect();
             const x0 = box.right + 12, y0 = box.top + box.height / 2;
             path.setAttribute('d', `M${x0} ${y0} Q${x} ${y0} ${x} ${y}`);
