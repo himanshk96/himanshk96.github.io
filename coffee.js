@@ -15,7 +15,7 @@
             <header>
                 <h2 id="coffee-box-title">Let's debug life over coffee.</h2>
                 <a target="_blank" rel="noopener">open in a new tab</a>
-                <button type="button" aria-label="Close">&times;</button>
+                <button type="button" aria-label="Close" autofocus>&times;</button>
             </header>
             <div><p>Grinding the beans&hellip;</p><iframe title="Pick a time for coffee with Himanshu"></iframe></div>`;
         box.querySelector('a').href = link.href;
