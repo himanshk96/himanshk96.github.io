@@ -58,7 +58,7 @@
         box.setAttribute('aria-describedby', 'consent-text');
         box.innerHTML = `
             <h2 id="consent-title">Mind if I count you?</h2>
-            <p id="consent-text">If you allow it, this site uses cookies to record your visit: the pages you open, what you click, your approximate location and a replay of your session. If not, nothing is recorded.</p>
+            <p id="consent-text">Allow site cookies?</p>
             <div><button type="button" value="yes">Allow</button><button type="button" value="no">No thanks</button></div>`;
         box.addEventListener('click', (e) => {
             const reply = e.target.closest('button')?.value;
