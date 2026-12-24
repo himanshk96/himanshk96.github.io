@@ -278,7 +278,7 @@ function init(form, hint) {
     const mouse = { x: 0, y: 0, active: false };
     addEventListener('pointermove', e => {
         mouse.x = e.clientX; mouse.y = e.clientY;
-        mouse.active = e.pointerType === 'mouse' && wide && !e.target.closest('a, p, h1, h2, li, nav, img, #math-card');
+        mouse.active = e.pointerType === 'mouse' && wide && !e.target.closest('a, p, h1, h2, li, nav, img, dialog, #math-card');
     });
     document.addEventListener('pointerleave', () => { mouse.active = false; });
 
