@@ -7,8 +7,8 @@
     const invite = link.textContent;
 
     link.addEventListener('click', (e) => {
-        // Phones, and people who asked for a new tab, get Google's own page.
-        if (innerWidth < 700 || e.metaKey || e.ctrlKey || e.shiftKey) return;
+        // Narrow screens, and people who asked for a new tab, get Google's own page.
+        if (innerWidth < 1000 || e.metaKey || e.ctrlKey || e.shiftKey) return;
         e.preventDefault();
         if (!times.firstChild) {
             const url = new URL(link.href);
