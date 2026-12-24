@@ -85,7 +85,7 @@
         box.setAttribute('aria-labelledby', 'consent-title');
         box.setAttribute('aria-describedby', 'consent-text');
         box.innerHTML = `
-            <h2 id="consent-title">Mind if I remember you?</h2>
+            <h2 id="consent-title">Mind if I count you?</h2>
             <p id="consent-text">Allow site cookies?</p>
             <div><button type="button" value="yes">Allow</button><button type="button" value="no">No thanks</button></div>`;
         box.addEventListener('click', (e) => {
