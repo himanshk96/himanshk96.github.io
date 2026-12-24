@@ -342,6 +342,7 @@ function buildTeaser(form, hint) {
     const el = document.getElementById('math-hint');
     el.innerHTML = '<span class="mh-line"></span><span class="mh-how"></span>';
     const [line, how] = el.children;
+    const byPhoto = !!el.closest('.portrait'); // beside the photo on the about page, under the object elsewhere
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     svg.id = 'math-tether';
     svg.setAttribute('aria-hidden', 'true');
@@ -357,8 +358,13 @@ function buildTeaser(form, hint) {
             else if (distance < 130) say('Warmer…', 'keep going');
             else say(hint.line, 'hover the curve for my equations');
             const box = el.getBoundingClientRect();
-            const x0 = box.left + box.width / 2, y0 = box.top - 8;
-            path.setAttribute('d', `M${x0} ${y0} Q${x0} ${(y0 + y) / 2} ${x} ${y}`);
+            if (byPhoto) {
+                const x0 = box.right + 12, y0 = box.top + box.height / 2;
+                path.setAttribute('d', `M${x0} ${y0} Q${x} ${y0} ${x} ${y}`);
+            } else {
+                const x0 = box.left + box.width / 2, y0 = box.top - 8;
+                path.setAttribute('d', `M${x0} ${y0} Q${x0} ${(y0 + y) / 2} ${x} ${y}`);
+            }
             bead.setAttribute('cx', x);
             bead.setAttribute('cy', y);
             el.classList.add('on');
