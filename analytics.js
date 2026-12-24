@@ -1,8 +1,8 @@
-// Visitor analytics (PostHog). Does nothing until POSTHOG_KEY is set.
+// Visitor analytics (PostHog). Does nothing if POSTHOG_KEY is empty.
 // The project key is public by design; never put a personal "phx_" key here.
 (function () {
-    const POSTHOG_KEY = ''; // starts with "phc_"
-    const POSTHOG_HOST = 'https://us.i.posthog.com'; // or https://eu.i.posthog.com
+    const POSTHOG_KEY = 'phc_nqwyyPCzAM96nspBXea5rL3ZyRfDFD8gfXXgnH7kCuqA';
+    const POSTHOG_HOST = 'https://us.i.posthog.com';
     if (!POSTHOG_KEY) return;
 
     // Open any page with ?notrack=1 to stop tracking in that browser, ?notrack=0 to resume.
