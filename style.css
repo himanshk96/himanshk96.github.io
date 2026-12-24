@@ -170,3 +170,5 @@ section { margin-top: 4.5rem; }
 .meta a + a { margin-left: 0.9rem; }
 .meta strong { color: var(--fg); font-weight: 500; }
 .pubs .meta a { text-decoration-color: var(--line); }
+
+.privacy { margin-top: 4.5rem; color: var(--muted); font-size: 0.8125rem; }
