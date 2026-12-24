@@ -51,6 +51,15 @@ section { margin-top: 4.5rem; }
 }
 @media (prefers-reduced-motion: reduce) { a { transition: none; } }
 
+.coffee .label { margin-bottom: 0.75rem; }
+.coffee-line { font: italic 400 1.25rem/1.4 KaTeX_Main, Georgia, serif; }
+.coffee-line + p { margin-top: 0.35rem; }
+#coffee-link { display: inline-block; margin-top: 1.1rem; padding: 0.45rem 1rem; border: 1px solid color-mix(in srgb, #b8924f 55%, transparent); border-radius: 4px; text-decoration: none; }
+#coffee-link:hover { border-color: currentColor; }
+#coffee-times { margin-top: 1.25rem; }
+#coffee-times iframe { display: block; width: 100%; height: 40rem; border: 1px solid var(--line); border-radius: 4px; background: #fff; color-scheme: light; }
+#coffee-times a { display: inline-block; margin-top: 0.5rem; color: var(--muted); font-size: 0.8125rem; }
+
 /* The mathematical object behind the page */
 
 .page { position: relative; z-index: 1; }
